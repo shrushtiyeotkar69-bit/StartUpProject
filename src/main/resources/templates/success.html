@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Startup Registration Success</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1e3a8a 100%); /* Blackish to deep blue gradient for a sleek, night-sky vibe */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff; /* White text for contrast on dark background */
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.7); /* Semi-transparent black for a subtle overlay effect */
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: fadeIn 1s ease-in-out;
+            border: 1px solid rgba(59, 130, 246, 0.3); /* Subtle blue border for accent */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #3b82f6; /* Bright blue for success emphasis */
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        p {
+            font-size: 1.2em;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        b {
+            color: #60a5fa; /* Lighter blue for bold labels */
+            font-weight: bold;
+        }
+
+        span {
+            color: #e5e7eb; /* Light gray for spans to soften on dark bg */
+            font-weight: normal;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 24px;
+            background: #3b82f6; /* Matching blue for consistency */
+            color: #fff;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        a:hover {
+            background: #2563eb; /* Darker blue on hover */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Unique touch: Add a subtle pulse effect to the success message */
+        h2::before {
+            content: "✓ ";
+            font-size: 1.5em;
+            color: #3b82f6; /* Matching the blue theme */
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Startup Registered Successfully!</h2>
+    <p><b>AI Evaluation:</b> <span th:text="${aiFeedback}"></span></p>
+    <p><b>AI Score:</b> <span th:text="${aiScore}"></span></p>
+    <br><br>
+    <a th:href="@{/startup/dashboard}" href="#">Back To Home</a>
+</div>
+</body>
+</html>

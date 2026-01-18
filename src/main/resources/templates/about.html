@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>About Page</title>
+    <style>
+        /* Background image related to AI world (using a free stock image from Unsplash for neural network/AI theme) */
+         body {
+             background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* AI/neural network themed image */
+             background-size: cover;
+             background-position: center;
+             background-attachment: fixed;
+             color: white; /* Ensure text is readable on dark background */
+             margin: 0;
+             padding: 0;
+             display: flex;
+             justify-content: center;
+             align-items: center;
+             min-height: 100vh;
+         }
+
+         /* Darken the background image with an overlay */
+         body::before {
+             content: '';
+             position: fixed;
+             top: 0;
+             left: 0;
+             width: 100%;
+             height: 100%;
+             background-color: rgba(0, 0, 0, 0.6); /* Dark overlay for better contrast */
+             z-index: -1;
+         }
+
+         /* Make the main container semi-transparent */
+         .container {
+             background-color: rgba(255, 255, 255, 0.1); /* Semi-transparent white background */
+             border-radius: 15px;
+             padding: 30px;
+             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+             backdrop-filter: blur(10px); /* Optional: adds a blur effect for a modern look */
+             max-width: 800px; /* Adjusted for more content */
+             width: 100%;
+             text-align: center;
+         }
+
+         /* Ensure headings and text are styled for readability */
+         h1, h2, h3, label, a, p {
+             color: #ffffff;
+         }
+
+         /* Link styling */
+         a {
+             color: #ffffff;
+             text-decoration: none;
+         }
+
+         a:hover {
+             text-decoration: underline;
+         }
+    </style>
+</head>
+<body>
+<div class="container">
+    <center>
+        <h1>AI Enhanced Startup Incubation System</h1>
+        <p>The AI Enhanced Startup Incubation System is an intelligent and innovative platform
+            developed to support, guide, and accelerate the growth of emerging startups using the power of Artificial
+            Intelligence (AI). Traditional incubation centers often face challenges such as limited mentorship,
+            resource allocation issues, and time-consuming manual evaluations. This system aims to overcome these
+            limitations by automating and optimizing the incubation process, providing startups with real-time,
+            data-driven insights and personalized support.
+            <br><br>Our platform serves as a virtual incubation hub where entrepreneurs can register their startup ideas,
+            receive intelligent feedback, and get access to essential tools for business development. The system
+            leverages machine learning, natural language processing, and data analytics to analyze the potential
+            of startup ideas based on various parameters such as innovation level, market demand, financial feasibility,
+            scalability, and risk assessment.
+            <br><br>The AI model embedded in the system can evaluate business proposals, recommend improvements, and even
+            predict success probabilities by learning from historical data of successful startups. It also helps
+            connect startups with appropriate mentors, investors, and funding agencies by matching their needs and
+            goals through AI-driven recommendation algorithms.
+            <br><br>Additionally, the system provides continuous monitoring and performance tracking for startups during
+            their incubation period. It analyzes key performance indicators (KPIs) such as revenue growth, user
+            engagement, and funding progress to generate performance reports and suggest corrective measures if
+            necessary. This ensures that startups remain on the right path toward sustainable growth.
+            One of the major advantages of the AI Enhanced Startup Incubation System is its accessibility and
+            scalability. It removes the barriers of location and availability by offering an online incubation
+            environment where startups from any part of the world can participate and benefit. The platform also
+            supports collaboration among entrepreneurs, mentors, and investors, creating a strong innovation-driven
+            ecosystem.
+            <br><br>In essence, this system bridges the gap between human expertise and artificial intelligence.
+            By combining AI-driven analytics with the experience of mentors and industry experts, the platform
+            delivers a comprehensive and efficient incubation experience. It reduces manual workload, enhances
+            decision-making accuracy, and promotes the success of new business ventures.
+            <br><br>Our mission is to empower innovators, foster entrepreneurship, and build a smart, inclusive startup
+            ecosystem that uses technology to transform ideas into impactful realities. The AI Enhanced Startup
+            Incubation System represents a step toward the future of digital entrepreneurship — intelligent, efficient,
+            and globally connected.</p>
+    </center>
+</div>
+<a th:href="@{/startup/home}" href="#">Back To Home</a>
+</body>
+</html>

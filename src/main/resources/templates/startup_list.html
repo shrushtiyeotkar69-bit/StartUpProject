@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>all startup list</title>
+    <style>
+        /* Reset and base styles */
+       * {
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+       }
+
+       body {
+           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern, crisp font for HD feel */
+           line-height: 1.6;
+           color: #333;
+            background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* AI/neural network themed image */
+             background-size: cover;
+           background-position: center;
+           background-attachment: fixed;
+           min-height: 100vh;
+           -webkit-font-smoothing: antialiased; /* Smoother text rendering for HD */
+           -moz-osx-font-smoothing: grayscale;
+           display: flex;
+           justify-content: center;
+           align-items: center;
+           padding: 2rem;
+       }
+
+       /* Container for the table */
+       .mentors-container {
+           background: linear-gradient(135deg, rgba(40, 50, 70, 0.95), rgba(20, 30, 50, 0.85)); /* Blackish-greyish-bluish gradient for a sleek, modern look */
+           padding: 2rem;
+           border-radius: 16px;
+           box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); /* Deeper shadow for enhanced depth */
+           backdrop-filter: blur(15px); /* Glassmorphism effect */
+           border: 1px solid rgba(255, 255, 255, 0.1);
+           max-width: 1200px;
+           width: 100%;
+           overflow-x: auto; /* For responsive table scrolling */
+           color: white; /* Ensure text is visible on dark background */
+       }
+
+       h2 {
+           font-size: 2.5rem;
+           font-weight: 700;
+           color: #87ceeb; /* Light blue for contrast and attractiveness */
+           text-align: center;
+           margin-bottom: 2rem;
+           text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+       }
+
+       /* Table styles */
+       table {
+           width: 100%;
+           border-collapse: collapse;
+           margin-bottom: 2rem;
+           background: rgba(255, 255, 255, 0.1); /* Semi-transparent white for subtle contrast */
+           border-radius: 8px;
+           overflow: hidden;
+           box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+       }
+
+       th, td {
+           padding: 1rem;
+           text-align: left;
+           border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+           color: white; /* White text for readability */
+       }
+
+       th {
+           background: linear-gradient(135deg, rgba(70, 90, 120, 0.9), rgba(50, 70, 100, 0.8)); /* Darker blue-grey for headers */
+           font-weight: 600;
+           text-transform: uppercase;
+           letter-spacing: 0.5px;
+       }
+
+       tr:nth-child(even) {
+           background: rgba(255, 255, 255, 0.05);
+       }
+
+       tr:hover {
+           background: rgba(255, 255, 255, 0.1);
+           transform: scale(1.01);
+           transition: all 0.3s ease;
+       }
+
+       td a {
+           color: #87ceeb; /* Light blue links for visibility */
+           text-decoration: none;
+           padding: 0.5rem 1rem;
+           border-radius: 6px;
+           background: rgba(135, 206, 235, 0.1);
+           transition: all 0.3s ease;
+           font-weight: 500;
+       }
+
+       td a:hover {
+           background: #87ceeb;
+           color: #1a1a2e; /* Dark text on light background for hover */
+           box-shadow: 0 4px 15px rgba(135, 206, 235, 0.3);
+       }
+
+       /* Back to Home link */
+       .mentors-container > a {
+           display: inline-block;
+           color: #87ceeb;
+           text-decoration: none;
+           padding: 1rem 2rem;
+           border-radius: 8px;
+           background: rgba(135, 206, 235, 0.1);
+           transition: all 0.3s ease;
+           font-weight: 600;
+           margin-top: 1rem;
+       }
+
+       .mentors-container > a:hover {
+           background: #87ceeb;
+           color: #1a1a2e;
+           box-shadow: 0 4px 15px rgba(135, 206, 235, 0.3);
+       }
+
+       /* Responsive design */
+       @media (max-width: 768px) {
+           .mentors-container {
+               padding: 1rem;
+           }
+           h2 {
+               font-size: 2rem;
+           }
+           th, td {
+               padding: 0.5rem;
+               font-size: 0.9rem;
+           }
+           table {
+               font-size: 0.8rem;
+           }
+       }
+
+       @media (max-width: 480px) {
+           body {
+               padding: 1rem;
+           }
+           .mentors-container {
+               padding: 0.5rem;
+           }
+           h2 {
+               font-size: 1.5rem;
+           }
+           th, td {
+               padding: 0.25rem;
+               font-size: 0.75rem;
+           }
+       }
+       </style>
+</head>
+<body>
+
+<div class="mentors-container">
+   <h2>Registered StartUp's</h2>
+   <table>
+       <tr>
+           <th>ID</th>
+           <th>StartUp Name</th>
+           <th>Founder Name</th>
+           <th>Email</th>
+           <th>Mobile Number</th>
+           <th>Domain</th>
+           <th>Idea Details</th>
+           <th>Password</th>
+           <th>Registration Date</th>
+           <th>Action</th>
+           <th>Approve by Mail</th>
+           <th>Delete</th>
+
+       </tr>
+       <tr th:each="s:${startup}">
+           <td th:text="${s.id}"></td>
+           <td th:text="${s.startupName}"></td>
+           <td th:text="${s.founderName}"></td>
+           <td th:text="${s.email}"></td>
+           <td th:text="${s.mobile}"></td>
+           <td th:text="${s.domain}"></td>
+           <td th:text="${s.ideaDetails}"></td>
+           <td th:text="${s.password}"></td>
+           <td th:text="${s.registrationDate}"></td>
+
+           <td>
+               <a th:href="@{/startup/apply/{startupId}(startupId=${s.id})}">
+                   Submit Application
+               </a>
+           </td>
+           <td><a th:href="@{'/admin/approve/' + ${s.email}}"> Approve by mail</a></td>
+           <td>
+               <a th:href="@{'/startup/delete/' + ${s.mobile}}" onclick="return confirm('Are you sure?')"> Delete</a>
+
+           </td>
+       </tr>
+   </table>
+
+   <a th:href="@{/startup/dashboard}" href="#">Back To Home</a>
+</div>
+</body>
+</html>

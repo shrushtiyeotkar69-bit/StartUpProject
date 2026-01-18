@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Mentor Registration</title>
+    <style>
+        /* Reset and base styles */
+         * {
+             margin: 0;
+             padding: 0;
+             box-sizing: border-box;
+         }
+
+         body {
+             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern, crisp font for HD feel */
+             line-height: 1.6;
+             color: #333;
+            background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* AI/neural network themed image */
+             background-size: cover;
+             background-position: center;
+             background-attachment: fixed;
+             min-height: 100vh;
+             -webkit-font-smoothing: antialiased; /* Smoother text rendering for HD */
+             -moz-osx-font-smoothing: grayscale;
+             display: flex;
+             justify-content: center;
+             align-items: center;
+             padding: 2rem;
+         }
+
+         /* Container for the form */
+         center {
+             background: linear-gradient(135deg, rgba(40, 50, 70, 0.95), rgba(20, 30, 50, 0.85)); /* Blackish-greyish-bluish gradient for consistency */
+             padding: 3rem;
+             border-radius: 16px;
+             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); /* Deeper shadow for enhanced depth */
+             backdrop-filter: blur(15px); /* Glassmorphism effect */
+             border: 1px solid rgba(255, 255, 255, 0.1);
+             max-width: 500px;
+             width: 100%;
+             color: white; /* Ensure text is visible on dark background */
+         }
+
+         h2 {
+             font-size: 2.5rem;
+             font-weight: 700;
+             color: #87ceeb; /* Light blue for contrast and attractiveness */
+             text-align: center;
+             margin-bottom: 2rem;
+             text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+         }
+
+         /* Form styles */
+         form {
+             display: flex;
+             flex-direction: column;
+             gap: 1.5rem;
+         }
+
+         label {
+             font-weight: 600;
+             color: #e0e0e0;
+             margin-bottom: 0.5rem;
+         }
+
+         input {
+             padding: 1rem;
+             border: 1px solid rgba(255, 255, 255, 0.2);
+             border-radius: 8px;
+             background: rgba(255, 255, 255, 0.1);
+             color: white;
+             font-size: 1rem;
+             transition: all 0.3s ease;
+             backdrop-filter: blur(5px);
+         }
+
+         input:focus {
+             outline: none;
+             border-color: #87ceeb;
+             box-shadow: 0 0 10px rgba(135, 206, 235, 0.5);
+             background: rgba(255, 255, 255, 0.2);
+         }
+
+         input::placeholder {
+             color: rgba(255, 255, 255, 0.7);
+         }
+
+         button {
+             padding: 1rem 2rem;
+             border: none;
+             border-radius: 8px;
+             background: linear-gradient(135deg, #87ceeb, #4682b4);
+             color: #1a1a2e;
+             font-size: 1.1rem;
+             font-weight: 600;
+             cursor: pointer;
+             transition: all 0.3s ease;
+             box-shadow: 0 4px 15px rgba(135, 206, 235, 0.3);
+         }
+
+         button:hover {
+             background: linear-gradient(135deg, #4682b4, #87ceeb);
+             transform: translateY(-2px);
+             box-shadow: 0 6px 20px rgba(135, 206, 235, 0.5);
+         }
+
+         p {
+             text-align: center;
+             color: #ffcc00; /* Yellow for message visibility */
+             font-weight: 500;
+             margin-top: 1rem;
+         }
+
+         /* Back to Home link */
+         a {
+             display: inline-block;
+             color: #87ceeb;
+             text-decoration: none;
+             padding: 1rem 2rem;
+             border-radius: 8px;
+             background: rgba(135, 206, 235, 0.1);
+             transition: all 0.3s ease;
+             font-weight: 600;
+             margin-top: 1.5rem;
+             text-align: center;
+         }
+
+         a:hover {
+             background: #87ceeb;
+             color: #1a1a2e;
+             box-shadow: 0 4px 15px rgba(135, 206, 235, 0.3);
+         }
+
+         /* Responsive design */
+         @media (max-width: 768px) {
+             center {
+                 padding: 2rem;
+                 max-width: 90%;
+             }
+             h2 {
+                 font-size: 2rem;
+             }
+             input, button, a {
+                 padding: 0.75rem 1.5rem;
+                 font-size: 0.9rem;
+             }
+         }
+
+         @media (max-width: 480px) {
+             body {
+                 padding: 1rem;
+             }
+             center {
+                 padding: 1.5rem;
+             }
+             h2 {
+                 font-size: 1.8rem;
+             }
+             input, button, a {
+                 padding: 0.5rem 1rem;
+                 font-size: 0.8rem;
+             }
+         }
+    </style>
+</head>
+<body>
+<center>
+    <h2>Mentor Registration</h2>
+    <form th:action="@{/startup/registerMentor}" method="post" th:object="${mentor}">
+        <label>Mentor Name:</label>
+        <input type="text" th:field="*{mentorName}" required><br>
+
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" required><br>
+
+        <label>Mobile:</label>
+        <input type="text" th:field="*{mobile}" required><br>
+
+        <label>Expertise Domain:</label>
+        <input type="text" th:field="*{expertiseDomain}" required><br>
+
+        <button type="submit">Register</button>
+    </form>
+    <p th:text="${message}"></p>
+    <a th:href="@{/admin/dashboard}" href="#">Back To Home</a>
+</center>
+</body>
+</html>

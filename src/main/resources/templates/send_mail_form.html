@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Send Mail</title>
+    <style>
+        /* Background image related to AI world (using a free stock image from Unsplash for neural network/AI theme) */
+                body {
+                    background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* AI/neural network themed image */
+                    background-size: cover;
+                    background-position: center;
+                    background-attachment: fixed;
+                    color: white; /* Ensure text is readable on dark background */
+                    margin: 0;
+                    padding: 0;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    min-height: 100vh;
+                    font-family: Arial, sans-serif;
+                }
+
+                /* Darken the background image with an overlay */
+                body::before {
+                    content: '';
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: rgba(0, 0, 0, 0.6); /* Dark overlay for better contrast */
+                    z-index: -1;
+                }
+
+                /* Make the main container semi-transparent */
+                .container {
+                    background-color: rgba(255, 255, 255, 0.1); /* Semi-transparent white background */
+                    border-radius: 15px;
+                    padding: 30px;
+                    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+                    backdrop-filter: blur(10px); /* Optional: adds a blur effect for a modern look */
+                    max-width: 500px;
+                    width: 100%;
+                    text-align: center;
+                }
+
+                /* Ensure headings and text are styled for readability */
+                h2, label, p {
+                    color: #ffffff;
+                }
+
+                /* Form input styling */
+                input[type="email"], input[type="text"], textarea {
+                    width: 100%;
+                    padding: 10px;
+                    margin: 10px 0;
+                    border: 1px solid rgba(255, 255, 255, 0.3);
+                    border-radius: 5px;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    color: white;
+                }
+
+                input[type="email"]::placeholder, input[type="text"]::placeholder, textarea::placeholder {
+                    color: rgba(255, 255, 255, 0.7);
+                }
+
+                /* Button styling to fit the theme */
+                button[type="submit"] {
+                    background-color: #007bff;
+                    color: white;
+                    border: none;
+                    border-radius: 5px;
+                    padding: 10px 20px;
+                    cursor: pointer;
+                }
+
+                button[type="submit"]:hover {
+                    opacity: 0.8;
+                }
+
+                /* Success and error message styling */
+                p[style*="color:green"] {
+                    color: green !important;
+                }
+
+                p[style*="color:red"] {
+                    color: red !important;
+                }
+    </style>
+</head>
+<body>
+<h2>Send Approval Mail</h2>
+<form method="post" th:action="@{/admin/send-mail}">
+    <label>Email:</label>
+    <input type="email" name="email" th:value="${email}" readonly>
+    <label>Subject:</label>
+    <input type="text" name="subject" value="Startup Approval" required>
+    <label>Message:</label>
+    <textarea name="message" rows="5">Congratulations! Your startup has been approved successfully.</textarea>
+    <button type="submit">Send Mail</button>
+</form>
+<p th:text="${success}" style="color:green;"></p>
+<p th:text="${error}" style="color:red;"></p>
+</body>
+</html>

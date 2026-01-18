@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact us</title>
+    <style>
+        /* Background image related to AI world (using a free stock image from Unsplash for neural network/AI theme) */
+         body {
+             background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* AI/neural network themed image */
+             background-size: cover;
+             background-position: center;
+             background-attachment: fixed;
+             color: white; /* Ensure text is readable on dark background */
+             margin: 0;
+             padding: 0;
+             display: flex;
+             justify-content: center;
+             align-items: center;
+             min-height: 100vh;
+             font-family: Arial, sans-serif;
+         }
+
+         /* Darken the background image with an overlay */
+         body::before {
+             content: '';
+             position: fixed;
+             top: 0;
+             left: 0;
+             width: 100%;
+             height: 100%;
+             background-color: rgba(0, 0, 0, 0.6); /* Dark overlay for better contrast */
+             z-index: -1;
+         }
+
+         /* Make the main container semi-transparent */
+         .contact-container {
+             background-color: rgba(255, 255, 255, 0.1); /* Semi-transparent white background */
+             border-radius: 15px;
+             padding: 30px;
+             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+             backdrop-filter: blur(10px); /* Optional: adds a blur effect for a modern look */
+             max-width: 900px;
+             width: 100%;
+             text-align: center;
+         }
+
+         /* Ensure headings and text are styled for readability */
+         h1, h2, h3, label, a, p, strong {
+             color: #ffffff;
+         }
+
+         /* Form input styling */
+         input[type="text"], input[type="email"], textarea {
+             width: 100%;
+             padding: 10px;
+             margin: 10px 0;
+             border: 1px solid rgba(255, 255, 255, 0.3);
+             border-radius: 5px;
+             background-color: rgba(0, 0, 0, 0.2);
+             color: white;
+         }
+
+         input[type="text"]::placeholder, input[type="email"]::placeholder, textarea::placeholder {
+             color: rgba(255, 255, 255, 0.7);
+         }
+
+         /* Button styling to fit the theme */
+         .btn-submit {
+             background-color: #007bff;
+             color: white;
+             border: none;
+             border-radius: 5px;
+             padding: 10px 20px;
+             cursor: pointer;
+         }
+
+         .btn-submit:hover {
+             opacity: 0.8;
+         }
+
+         /* Link styling */
+         a {
+             color: #ffffff;
+             text-decoration: none;
+         }
+
+         a:hover {
+             text-decoration: underline;
+         }
+
+         /* Attractive Back To Home button styling */
+         .back-home {
+             background-color: #007bff;
+             color: white;
+             border: none;
+             border-radius: 5px;
+             padding: 10px 20px;
+             cursor: pointer;
+             text-decoration: none;
+             display: inline-block;
+             margin-top: 20px;
+             font-weight: bold;
+             transition: opacity 0.3s;
+         }
+
+         .back-home:hover {
+             opacity: 0.8;
+         }
+
+         /* Contact grid layout */
+         .contact-grid {
+             display: flex;
+             flex-wrap: wrap;
+             gap: 20px;
+             justify-content: space-between;
+         }
+
+         .contact-info, .contact-form {
+             flex: 1;
+             min-width: 300px;
+         }
+
+         .contact-info {
+             text-align: left;
+         }
+
+         .info-line {
+             margin-bottom: 15px;
+         }
+
+         .socials {
+             margin-top: 20px;
+         }
+
+         .social {
+             margin-right: 15px;
+             font-weight: bold;
+         }
+    </style>
+</head>
+<body>
+<center>
+
+    <section class="contact-section">
+        <div class="contact-container">
+            <div class="contact-card">
+                <h1 class="contact-title">Contact Us</h1>
+                <p class="contact-intro">We'd love to hear from you! ...</p>
+
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2>Get in Touch</h2>
+                        <p class="info-line"><strong>Address:</strong><br>AI Enhanced Startup Incubation System<br>Prof. Ram Meghe College of Engineering and Management, Badnera, Amravati, Maharashtra – 444701</p>
+                        <p class="info-line"><strong>Phone:</strong> +91 98765 43210</p>
+                        <p class="info-line"><strong>Email:</strong> <a href="mailto:support@aiincubationsystem.com">support@aiincubationsystem.com</a></p>
+                        <p class="info-line"><strong>Working Hours:</strong><br>Mon–Fri: 9:00 AM – 6:00 PM<br>Sat: 10:00 AM – 2:00 PM</p>
+
+                        <div class="socials">
+                            <a class="social" href="#" aria-label="LinkedIn">LinkedIn</a>
+                            <a class="social" href="#" aria-label="Twitter">X</a>
+                            <a class="social" href="#" aria-label="Instagram">Instagram</a>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" action="#" method="post" novalidate>
+                        <label for="name">Name</label>
+                        <input id="name" name="name" type="text" required>
+
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" required>
+
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" required></textarea>
+
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <a th:href="@{/startup/home}" href="#">Back To Home</a>
+</center>
+</body>
+</html>
